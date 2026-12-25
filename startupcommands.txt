@@ -16,11 +16,3 @@ for deployed server refresh backend :- docker compose up -d --build
 
 after cleaning the database run this command to again make the docker container 
 docker run --name finsavoir-db -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=finsavoir -p 5432:5432 -d postgres
-
-
-
-
-{
-  "email": "test@finsavoir.com",
-  "password": "supersecretpassword123"
-}
