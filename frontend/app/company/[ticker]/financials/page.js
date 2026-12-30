@@ -42,7 +42,7 @@ export default function FinancialsPage({ params }) {
 
     const dates = Object.keys(statement[Object.keys(statement)[0]]).reverse(); 
     return dates.map(date => {
-      const rev = statement["Total Revenue"]?.[date] || 0;
+      const rev = statement["Total Revenue"]?.[date] || statement["Operating Revenue"]?.[date] || 0;
       const net = statement["Net Income"]?.[date] || 0;
       const cash = statement["Operating Cash Flow"]?.[date] || 0;
       
@@ -71,7 +71,7 @@ export default function FinancialsPage({ params }) {
     
     return {
       year: latestYear,
-      revenue: data.income_statement["Total Revenue"]?.[latestYear],
+      revenue: data.income_statement["Total Revenue"]?.[latestYear] || data.income_statement["Operating Revenue"]?.[latestYear],
       netIncome: data.income_statement["Net Income"]?.[latestYear],
       operatingCash: data.cash_flow?.["Operating Cash Flow"]?.[latestYear],
       freeCash: data.cash_flow?.["Free Cash Flow"]?.[latestYear],
@@ -319,7 +319,7 @@ export default function FinancialsPage({ params }) {
                   {activeTab === "balance" && "Assets & Liabilities"}
                   {activeTab === "cash" && "Operating Cash Flow"}
                 </h3>
-                <p className="text-xs text-gray-500 mt-1">Source: SEC EDGAR XBRL filings</p>
+                <p className="text-xs text-gray-500 mt-1">Source: Yahoo Finance</p>
               </div>
               <span className="hidden sm:inline-block px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest bg-gray-100 dark:bg-gray-900 text-gray-500 rounded">
                 {period === "quarterly" ? "Quarterly" : "Annual"} View
