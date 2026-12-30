@@ -162,6 +162,6 @@ Open <http://localhost:3000>. To use a different backend, set `NEXT_PUBLIC_API_U
 
 **FinSavoir is for research and education only and is not investment advice.**
 
-## Contributors
+## Author
 
-Built by [everyone who has contributed to this repository](https://github.com/akshatve/FinSavoir/graphs/contributors).
+Built by Akshat Verma.
