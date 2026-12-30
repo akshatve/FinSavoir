@@ -37,11 +37,6 @@ def _fetch_single_company(db: Session, company: Company, cik_map: dict):
     company.cik = cik
     db.commit()
 
-    # Check if we already have data
-    existing = db.query(AnnualFinancial).filter(AnnualFinancial.company_id == company.id).first()
-    if existing:
-        return  # Skip if already fetched
-
     url = f"https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json"
     res = requests.get(url, headers=SEC_HEADERS)
     if res.status_code != 200:
@@ -49,29 +44,49 @@ def _fetch_single_company(db: Session, company: Company, cik_map: dict):
 
     facts = res.json().get("facts", {}).get("us-gaap", {})
 
+    # Every 10-K also repeats older years, so get the real year end date for each fy
+    year_ends = {}
+    for entry in facts.get("Assets", {}).get("units", {}).get("USD", []):
+        if entry.get("form") == "10-K":
+            fy = entry.get("fy")
+            if fy and entry["end"] > year_ends.get(fy, ""):
+                year_ends[fy] = entry["end"]
+
+    def is_full_year(entry):
+        # Balance sheet values have no start date
+        if not entry.get("start"):
+            return True
+        start = datetime.strptime(entry["start"], "%Y-%m-%d")
+        end = datetime.strptime(entry["end"], "%Y-%m-%d")
+        return (end - start).days > 300
+
     def extract(tag_names):
         results = {}
         for tag in tag_names:
             if tag in facts:
-                for entry in facts[tag].get("units", {}).get("USD", []):
+                units = facts[tag].get("units", {})
+                # Share counts are saved under "shares" instead of "USD"
+                for entry in units.get("USD") or units.get("shares", []):
                     if entry.get("form") == "10-K":
                         fy = entry.get("fy")
-                        if fy and fy not in results:
-                            results[fy] = entry.get("val")
+                        # Only take the value for this year, not the older years
+                        if fy and entry["end"] == year_ends.get(fy) and is_full_year(entry):
+                            if fy not in results:
+                                results[fy] = entry.get("val")
         return results
 
     field_map = {
-        "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax"],
+        "revenue": ["Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax"],
         "operating_income": ["OperatingIncomeLoss"],
-        "net_income": ["NetIncomeLoss"],
-        "interest_expense": ["InterestExpense"],
+        "net_income": ["NetIncomeLoss", "NetIncomeLossAvailableToCommonStockholdersBasic"],
+        "interest_expense": ["InterestExpense", "InterestExpenseNonoperating"],
         "total_assets": ["Assets"],
         "total_liabilities": ["Liabilities"],
         "current_assets": ["AssetsCurrent"],
         "current_liabilities": ["LiabilitiesCurrent"],
-        "total_debt": ["LongTermDebt", "DebtCurrent"],
-        "operating_cash_flow": ["NetCashProvidedByUsedInOperatingActivities"],
-        "capex": ["PaymentsToAcquirePropertyPlantAndEquipment"],
+        "total_debt": ["LongTermDebt", "LongTermDebtNoncurrent", "DebtCurrent"],
+        "operating_cash_flow": ["NetCashProvidedByUsedInOperatingActivities", "NetCashProvidedByUsedInOperatingActivitiesContinuingOperations"],
+        "capex": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"],
         "diluted_shares": ["WeightedAverageNumberOfDilutedSharesOutstanding"],
     }
 
@@ -79,6 +94,12 @@ def _fetch_single_company(db: Session, company: Company, cik_map: dict):
     all_years = set()
     for values in extracted.values():
         all_years.update(values.keys())
+
+    if not all_years:
+        return  # Keep the old data if SEC gave us nothing
+
+    # Remove the old data so the new values replace it
+    db.query(AnnualFinancial).filter(AnnualFinancial.company_id == company.id).delete()
 
     for year in all_years:
         def get(f): return extracted[f].get(year)
@@ -125,6 +146,7 @@ def _background_fetch_loop():
                     _fetch_single_company(db, company, cik_map)
                     time.sleep(0.15)  # Be polite to SEC
                 except Exception as e:
+                    db.rollback()
                     print(f"[SEC CACHE] Failed {company.ticker}: {e}")
             
             db.close()

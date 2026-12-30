@@ -363,6 +363,9 @@ def get_company_overview(ticker: str):
 
         # Extract YoY data
         rev, rev_yoy = get_yoy(financials, "Total Revenue")
+        if rev is None:
+            # Yahoo sometimes only sends "Operating Revenue"
+            rev, rev_yoy = get_yoy(financials, "Operating Revenue")
         ni, ni_yoy = get_yoy(financials, "Net Income")
         eps, eps_yoy = get_yoy(financials, "Diluted EPS")
         fcf, fcf_yoy = get_yoy(financials, "Free Cash Flow")
