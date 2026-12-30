@@ -368,7 +368,7 @@ export default function OverviewPage({ params }) {
             change={data.net_income_yoy}
           />
           <KeyFigure
-            label="Diluted EPS"
+            label={data.eps_ttm ? "Diluted EPS (TTM)" : "Diluted EPS"}
             value={data.eps}
             change={data.eps_yoy}
             isCurrency

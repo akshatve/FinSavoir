@@ -338,6 +338,7 @@ def get_company_overview(ticker: str):
         info = stock.info
         financials = stock.financials
         balance_sheet = stock.balance_sheet
+        cashflow = stock.cashflow
         
         if not info or 'symbol' not in info:
             raise HTTPException(status_code=404, detail="Company not found")
@@ -365,7 +366,12 @@ def get_company_overview(ticker: str):
         rev, rev_yoy = get_yoy(financials, "Total Revenue")
         ni, ni_yoy = get_yoy(financials, "Net Income")
         eps, eps_yoy = get_yoy(financials, "Diluted EPS")
-        fcf, fcf_yoy = get_yoy(financials, "Free Cash Flow")
+        eps_ttm = False
+        if eps is None:
+            # Yahoo sometimes leaves out "Diluted EPS", so use the last 12 months value
+            eps, eps_yoy = info.get("trailingEps"), None
+            eps_ttm = eps is not None
+        fcf, fcf_yoy = get_yoy(cashflow, "Free Cash Flow")
         cash, cash_yoy = get_yoy(balance_sheet, "Cash And Cash Equivalents")
         debt, debt_yoy = get_yoy(balance_sheet, "Total Debt")
         equity, equity_yoy = get_yoy(balance_sheet, "Stockholders Equity")
@@ -392,7 +398,7 @@ def get_company_overview(ticker: str):
             # Key Figures with YoY Changes
             "revenue": rev, "revenue_yoy": rev_yoy,
             "net_income": ni, "net_income_yoy": ni_yoy,
-            "eps": eps, "eps_yoy": eps_yoy,
+            "eps": eps, "eps_yoy": eps_yoy, "eps_ttm": eps_ttm,
             "operating_margin": info.get("operatingMargins"), "operating_margin_yoy": None, # Info doesn't give this easily
             "free_cash_flow": fcf, "free_cash_flow_yoy": fcf_yoy,
             "total_cash": cash, "total_cash_yoy": cash_yoy,
