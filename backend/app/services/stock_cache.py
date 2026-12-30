@@ -14,74 +14,93 @@ _stock_cache = {
 
 # List of all US stocks to track (S&P 500)
 ALL_TICKERS = [
-    # ============ TECHNOLOGY (70) ============
+    # ============ TECHNOLOGY (84) ============
     "AAPL", "MSFT", "NVDA", "GOOGL", "META", "AVGO", "ORCL", "CRM", "ADBE", "AMD",
     "INTC", "QCOM", "TXN", "MU", "AMAT", "INTU", "NOW", "PANW", "SNOW", "CRWD",
     "CSCO", "IBM", "ACN", "ANET", "ADI", "KLAC", "LRCX", "MRVL", "MCHP", "ON",
-    "NXPI", "MPWR", "SWKS", "QRVO", "TER", "KEYS", "FTNT", "ZS", "OKTA", "TEAM",
-    "WDAY", "ADSK", "SNPS", "CDNS", "ANSS", "PTC", "TYL", "EPAM", "CTSH", "IT",
-    "GLW", "APH", "TEL", "MSI", "JBL", "STX", "WDC", "NTAP", "PSTG", "HPQ",
-    "DELL", "SMCI", "GDDY", "AKAM", "FFIV", "GEN", "VRSN", "PAYC", "PAYX", "DAY",
+    "NXPI", "MPWR", "SWKS", "TER", "KEYS", "FTNT", "ZS", "OKTA", "TEAM",
+    "WDAY", "ADSK", "SNPS", "CDNS", "PTC", "TYL", "EPAM", "CTSH", "IT",
+    "GLW", "APH", "TEL", "MSI", "JBL", "STX", "WDC", "NTAP", "HPQ",
+    "DELL", "SMCI", "GDDY", "AKAM", "FFIV", "GEN", "VRSN", "PAYC", "PAYX",
+    "CDW", "CIEN", "COHR", "DDOG", "FICO", "FLEX", "FSLR", "HPE", "LITE", "P",
+    "PLTR", "Q", "ROP", "SNDK", "TDY", "TRMB", "TWLO", "ZBRA",
 
-    # ============ COMMUNICATION (30) ============
-    "DIS", "NFLX", "CMCSA", "T", "VZ", "TMUS", "CHTR", "EA", "TTWO", "ATVI",
-    "WBD", "PARA", "FOXA", "FOX", "NWSA", "NWS", "OMC", "IPG", "MTCH", "ZG",
-    "GOOG", "LYV", "MTCH", "NWS", "SPOT", "ROKU", "PINS", "SNAP", "TTD", "APP",
+    # ============ COMMUNICATION (26) ============
+    "DIS", "NFLX", "CMCSA", "T", "VZ", "TMUS", "CHTR", "TTWO",
+    "FOXA", "FOX", "NWSA", "NWS", "OMC", "MTCH", "ZG",
+    "GOOG", "LYV", "SPOT", "PINS", "SNAP", "TTD", "APP",
+    "ECHO", "RDDT", "SKYD", "TKO",
 
-    # ============ CONSUMER DISCRETIONARY (55) ============
+    # ============ CONSUMER DISCRETIONARY (62) ============
     "AMZN", "TSLA", "HD", "MCD", "NKE", "SBUX", "TGT", "LOW", "BKNG", "MAR",
     "F", "GM", "EBAY", "ETSY", "ABNB", "DASH", "UBER", "LYFT", "COST", "WMT",
     "LULU", "ROST", "TJX", "BURL", "YUM", "CMG", "DPZ", "DRI", "LVS", "WYNN",
-    "MGM", "RCL", "CCL", "NCLH", "EXPE", "H", "HLT", "MAR", "RCL", "CZR",
-    "DG", "DLTR", "DLTR", "BBY", "KMX", "AN", "GRMN", "POOL", "ULTA", "DECK",
+    "MGM", "RCL", "CCL", "NCLH", "EXPE", "H", "HLT", "CZR",
+    "DG", "DLTR", "BBY", "KMX", "AN", "GRMN", "POOL", "ULTA", "DECK",
     "TPR", "RL", "LEN", "DHI", "PHM", "NVR",
+    "APTV", "AZO", "CVNA", "GPC", "HAS", "ORLY", "SN", "TSCO", "WSM",
 
-    # ============ CONSUMER STAPLES (38) ============
-    "PG", "KO", "PEP", "PM", "MO", "CL", "EL", "KMB", "GIS", "K",
-    "HSY", "MDLZ", "STZ", "BF.B", "TAP", "YUM", "COST", "WMT", "TGT", "KR",
+    # ============ CONSUMER STAPLES (33) ============
+    "PG", "KO", "PEP", "PM", "MO", "CL", "EL", "KMB", "GIS",
+    "HSY", "MDLZ", "STZ", "TAP", "KR",
     "SYY", "ADM", "TSN", "HRL", "CPB", "CAG", "SJM", "MKC", "CLX", "CHD",
-    "CL", "KMB", "KHC", "CAG", "WBA", "CVS", "KR", "BJ",
+    "KHC", "CVS", "BJ",
+    "BG", "CASY", "KDP", "MNST", "VYLR", "BF-B",
 
-    # ============ FINANCIALS (70) ============
+    # ============ FINANCIALS (85) ============
     "JPM", "V", "MA", "BAC", "WFC", "MS", "GS", "C", "BLK", "SCHW",
-    "AXP", "USB", "PNC", "TFC", "COF", "BK", "STT", "FITB", "HBAN", "RF",
-    "KEY", "CFG", "MTB", "ZION", "FRC", "SIVB", "ALLY", "DFS", "SYF", "MET",
-    "PRU", "AFL", "AIG", "ALL", "TRV", "PGR", "CB", "MMC", "AON", "AJG",
-    "BRK.B", "SPGI", "MCO", "ICE", "CME", "NDAQ", "CBOE", "MSCI", "FDS", "MKTX",
-    "V", "MA", "PYPL", "FIS", "FI", "GPN", "JKHY", "BR", "PAYX", "WU",
-    "CME", "CBOE", "RJF", "SCHW", "LPLA", "IBKR", "EVR", "HLI", "PJT", "MKTX",
+    "AXP", "USB", "PNC", "TFC", "COF", "STT", "FITB", "HBAN", "RF",
+    "KEY", "CFG", "MTB", "ZION", "ALLY", "SYF", "MET",
+    "PRU", "AFL", "AIG", "ALL", "TRV", "PGR", "CB", "AON", "AJG",
+    "SPGI", "MCO", "ICE", "CME", "NDAQ", "CBOE", "MSCI", "FDS",
+    "PYPL", "FIS", "GPN", "JKHY", "BR", "WU",
+    "RJF", "LPLA", "IBKR", "EVR", "HLI", "PJT",
+    "ACGL", "AIZ", "AMP", "APO", "ARES", "BEN", "BNY", "BRO", "BX", "CINF",
+    "COIN", "CPAY", "EG", "ERIE", "FISV", "GL", "HIG", "HOOD", "IVZ", "KKR",
+    "L", "MRSH", "NTRS", "PFG", "RKT", "TROW", "WRB", "WTW", "XYZ", "BRK-B",
 
-    # ============ HEALTHCARE (65) ============
+    # ============ HEALTHCARE (70) ============
     "LLY", "UNH", "JNJ", "ABBV", "MRK", "PFE", "TMO", "ABT", "DHR", "BMY",
-    "AMGN", "GILD", "CVS", "MDT", "ISRG", "SYK", "ZTS", "REGN", "VRTX", "BIIB",
-    "ILMN", "MRNA", "BNTX", "NVAX", "HOLX", "IDXX", "IQV", "CRL", "A", "WAT",
+    "AMGN", "GILD", "MDT", "ISRG", "SYK", "ZTS", "REGN", "VRTX", "BIIB",
+    "ILMN", "MRNA", "BNTX", "NVAX", "IDXX", "IQV", "CRL", "A", "WAT",
     "ZBH", "BSX", "EW", "BAX", "BDX", "CI", "HUM", "CNC", "MOH", "ELV",
-    "HCA", "MCK", "ABC", "CAH", "HOLX", "DVA", "UHS", "THC", "EHC", "AMED",
-    "VTRS", "OGN", "PRGO", "JAZZ", "ALNY", "BMRN", "SGEN", "EXAS", "NVCR", "RGEN",
+    "HCA", "MCK", "CAH", "DVA", "UHS", "THC", "EHC",
+    "VTRS", "PRGO", "JAZZ", "ALNY", "BMRN", "NVCR", "RGEN",
+    "ALGN", "COO", "COR", "DGX", "DXCM", "GEHC", "HSIC", "INCY", "LH", "MTD",
+    "PODD", "RMD", "ROIV", "RVTY", "SOLV", "STE", "VEEV", "WST",
 
-    # ============ ENERGY (25) ============
-    "XOM", "CVX", "COP", "SLB", "EOG", "PXD", "MPC", "PSX", "VLO", "OXY",
-    "HAL", "BKR", "DVN", "FANG", "MRO", "APA", "CTRA", "OKE", "WMB", "KMI",
+    # ============ ENERGY (26) ============
+    "XOM", "CVX", "COP", "SLB", "EOG", "MPC", "PSX", "VLO", "OXY",
+    "HAL", "BKR", "DVN", "FANG", "APA", "OKE", "WMB", "KMI",
     "ET", "EPD", "MPLX", "PAA", "TRGP",
+    "EQT", "EXE", "LNG", "TPL",
 
-    # ============ INDUSTRIALS (50) ============
+    # ============ INDUSTRIALS (81) ============
     "CAT", "GE", "HON", "UPS", "BA", "LMT", "RTX", "DE", "MMM", "FDX",
     "GD", "NOC", "LHX", "EMR", "ETN", "PH", "ROK", "CMI", "PCAR", "CSX",
     "UNP", "NSC", "WM", "RSG", "ITW", "DOV", "IR", "XYL", "GNRC", "OTIS",
-    "CARR", "TT", "JCI", "CMI", "PCAR", "FAST", "GWW", "PWR", "URI", "SWK",
+    "CARR", "TT", "JCI", "FAST", "GWW", "PWR", "URI", "SWK",
     "SNA", "MAS", "ALLE", "AOS", "RBC", "EXPD", "CHRW", "ODFL", "XPO", "WAB",
+    "ADP", "AME", "AXON", "BE", "CPRT", "CTAS", "DAL", "EFX", "EME", "FDXF",
+    "FERG", "FIX", "FTV", "GEV", "HII", "HONA", "HUBB", "HWM", "IEX", "J",
+    "JBHT", "LDOS", "LII", "LUV", "NDSN", "PNR", "ROL", "TDG", "TXT", "UAL",
+    "VLTO", "VRSK", "VRT",
 
-    # ============ MATERIALS (20) ============
+    # ============ MATERIALS (28) ============
     "LIN", "APD", "SHW", "ECL", "DD", "NEM", "FCX", "VMC", "MLM", "PPG",
     "IFF", "CE", "ALB", "DOW", "LYB", "CTVA", "FMC", "MOS", "IP", "PKG",
+    "AMCR", "AVY", "BALL", "CF", "CRH", "NUE", "STLD", "SW",
 
-    # ============ REAL ESTATE (20) ============
-    "AMT", "PLD", "CCI", "EQIX", "SPG", "O", "WELL", "DLR", "PSA", "AVB",
-    "EQR", "VTR", "ARE", "BXP", "VNO", "SBAC", "IRM", "EXR", "CUBE", "MAA",
+    # ============ REAL ESTATE (32) ============
+    "AMT", "PLD", "CCI", "EQIX", "SPG", "O", "WELL", "DLR", "PSA",
+    "VTR", "ARE", "BXP", "VNO", "SBAC", "IRM", "EXR", "CUBE", "MAA",
+    "CBRE", "CPT", "CSGP", "DOC", "ESS", "FRT", "HST", "INVH", "KIM", "REG",
+    "UDR", "VICI", "VMRK", "WY",
 
-    # ============ UTILITIES (20) ============
+    # ============ UTILITIES (30) ============
     "NEE", "DUK", "SO", "D", "AEP", "EXC", "XEL", "SRE", "PEG", "ED",
     "EIX", "PCG", "WEC", "ES", "AEE", "DTE", "PPL", "CMS", "CNP", "LNT",
+    "ATO", "AWK", "CEG", "ETR", "EVRG", "FE", "NI", "NRG", "PNW", "VST",
 
     # ============ ETFs (6) ============
     "SPY", "QQQ", "DIA", "IWM", "VTI", "VOO"
@@ -140,6 +159,12 @@ def _fetch_all_stocks():
     
     # Sort by market cap descending
     all_data.sort(key=lambda x: x.get("market_cap") or 0, reverse=True)
+    
+    # If Yahoo blocked us part way, keep the old list instead of a much shorter one
+    if len(all_data) < len(_stock_cache["data"]) * 0.8:
+        print(f"[CACHE] Only got {len(all_data)} stocks, keeping the old list")
+        _stock_cache["is_loading"] = False
+        return
     
     _stock_cache["data"] = all_data
     _stock_cache["last_updated"] = datetime.now()
