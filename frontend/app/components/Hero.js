@@ -173,19 +173,6 @@ export default function Hero() {
         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-20 max-w-4xl mx-auto text-center flex flex-col items-center"
       >
-        {/* Trust Badge */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-8"
-        >
-          <span className="flex h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 tracking-wide uppercase">
-            Trusted by 10,000+ Investors
-          </span>
-        </motion.div>
-
         {/* Headline */}
         <h1 className="text-5xl md:text-7xl lg:text-[75px] font-black tracking-tighter mb-6 text-slate-900 dark:text-white leading-[1.05]">
           Know the Business. <br className="hidden md:block" />
