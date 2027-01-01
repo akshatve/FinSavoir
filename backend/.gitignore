@@ -31,3 +31,7 @@ htmlcov/
 .idea/
 .DS_Store
 Thumbs.db
+
+# 7. User data written by the app at runtime
+subscribers.json
+contact_messages.json
