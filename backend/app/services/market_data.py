@@ -68,6 +68,9 @@ def get_company_history(ticker: str, period: str = "1y"):
         if hist.empty:
             raise HTTPException(status_code=404, detail="No historical data found")
         
+        # Yahoo sends an empty price on market holidays, so drop those rows
+        hist = hist.dropna(subset=["Close"])
+        
         # Reset index to turn the date from the index into a column
         hist.reset_index(inplace=True)
         
@@ -300,8 +303,8 @@ def get_comparison_history(ticker1: str, ticker2: str, period: str = "1y"):
         stock1 = yf.Ticker(ticker1)
         stock2 = yf.Ticker(ticker2)
 
-        hist1 = stock1.history(period=period)
-        hist2 = stock2.history(period=period)
+        hist1 = stock1.history(period=period).dropna(subset=["Close"])
+        hist2 = stock2.history(period=period).dropna(subset=["Close"])
 
         if hist1.empty or hist2.empty:
             raise HTTPException(status_code=404, detail="Could not fetch history for one or both tickers")
@@ -461,7 +464,7 @@ def get_top_movers():
     for t in tickers:
         try:
             stock = yf.Ticker(t)
-            hist = stock.history(period="5d")
+            hist = stock.history(period="5d").dropna(subset=["Close"])
             if len(hist) >= 2:
                 current = hist['Close'].iloc[-1]
                 prev = hist['Close'].iloc[-2]
@@ -500,7 +503,7 @@ def get_market_indices():
         try:
             stock = yf.Ticker(data["ticker"])
             # Get last 10 days for the mini candlestick chart
-            hist = stock.history(period="10d")
+            hist = stock.history(period="10d").dropna(subset=["Close"])
             if len(hist) >= 2:
                 current = hist['Close'].iloc[-1]
                 prev = hist['Close'].iloc[-2]
@@ -538,7 +541,7 @@ def get_trending_stocks():
     for ticker in trending_tickers:
         try:
             stock = yf.Ticker(ticker)
-            hist = stock.history(period="5d")
+            hist = stock.history(period="5d").dropna(subset=["Close"])
             info = stock.info
             
             if len(hist) >= 2:

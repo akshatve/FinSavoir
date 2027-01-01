@@ -123,7 +123,8 @@ def _fetch_all_stocks():
             try:
                 stock = yf.Ticker(ticker)
                 info = stock.info
-                hist = stock.history(period="2d")
+                # Yahoo sends an empty price on market holidays, so drop those rows
+                hist = stock.history(period="5d").dropna(subset=["Close"])
                 
                 if len(hist) >= 2 and info:
                     current = hist['Close'].iloc[-1]
